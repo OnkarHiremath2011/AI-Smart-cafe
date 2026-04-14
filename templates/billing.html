@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Billing - Smart Café AI{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+    <h1 class="mb-4">Billing System</h1>
+    {% if msg %}<div class="alert alert-success">{{ msg }}</div>{% endif %}
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form method="POST" action="{{ url_for('billing') }}">
+                <div id="orderItems">
+                    <div class="row mb-3 order-item">
+                        <div class="col-md-6">
+                            <select class="form-select" name="item_id" required>
+                                <option value="">Select Item...</option>
+                                {% for item in items %}<option value="{{ item.id }}">{{ item.item_name }} (${{ item.price }})</option>{% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="number" class="form-control" name="quantity" min="1" value="1" required>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success mt-3" name="place_order">Place Order</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

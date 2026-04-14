@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Analytics - Smart Café AI{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+    <h1 class="mb-4">Sales Analytics</h1>
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead class="table-dark"><tr><th>Date</th><th>Revenue</th><th>Orders</th></tr></thead>
+                <tbody>
+                    {% for sale in daily_sales %}
+                    <tr><td>{{ sale.date }}</td><td>${{ "%.2f"|format(sale.revenue) }}</td><td>{{ sale.orders }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

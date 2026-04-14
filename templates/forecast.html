@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Forecast - Smart Café AI{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+    <h1 class="mb-4">AI Demand Forecasting</h1>
+    <div class="card shadow-sm">
+        <div class="card-body">
+            {% if forecasts %}
+                <ul class="list-group">
+                {% for f in forecasts %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        {{ f.item_name }}
+                        <span class="badge bg-primary rounded-pill">{{ f.predicted_demand }} units</span>
+                    </li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <div class="alert alert-info">Model training required. Run the training script first.</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

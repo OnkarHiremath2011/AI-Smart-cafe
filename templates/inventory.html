@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Inventory - Smart Café AI{% endblock %}
+{% block content %}
+<div class="container-fluid py-4">
+    <h1 class="mb-4">Inventory Management</h1>
+    {% if msg %}<div class="alert alert-success">{{ msg }}</div>{% endif %}
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead class="table-dark">
+                    <tr><th>Item</th><th>Stock</th><th>Reorder Level</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    {% for item in inventory_items %}
+                    <tr>
+                        <td>{{ item.item_name }}</td>
+                        <td>{{ item.stock }}</td>
+                        <td>{{ item.reorder_level }}</td>
+                        <td>
+                            {% if item.status == 'Low' %}<span class="badge bg-danger">Low</span>
+                            {% else %}<span class="badge bg-success">OK</span>{% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
